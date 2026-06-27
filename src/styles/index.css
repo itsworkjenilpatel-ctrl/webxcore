@@ -1,0 +1,345 @@
+@import './layout.css';
+@import './pages.css';
+
+:root {
+  /* Backgrounds — pure black to dark gray */
+  --bg-0: #0A0A0A;
+  --bg-1: #111111;
+  --bg-2: #181818;
+  --bg-3: #1F1F1F;
+
+  /* Borders */
+  --line:        rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.13);
+  --line-hover:  rgba(255, 255, 255, 0.22);
+
+  /* Text */
+  --ink-0: #F2F2F2;
+  --ink-1: #A0A0A0;
+  --ink-2: #5A5A5A;
+
+  /* Accent — white/light gray (replaces green) */
+  --signal:     #E8E8E8;
+  --signal-dim: #C0C0C0;
+  --signal-glow: rgba(255, 255, 255, 0.06);
+
+  /* Amber for warnings only */
+  --amber: #C8963A;
+
+  /* Type */
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+
+  --container: 1240px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg-0);
+  color: var(--ink-0);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#root > main {
+  flex: 1;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+  -webkit-user-drag: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+input, textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+
+/* ── Layout helpers ── */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ── Eyebrow label ── */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--ink-1);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border-radius: var(--radius-s);
+  font-weight: 600;
+  font-size: 14.5px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+  font-family: var(--font-display);
+}
+
+/* Primary: white bg, black text */
+.btn-primary {
+  background: var(--ink-0);
+  color: #0A0A0A;
+  border-color: var(--ink-0);
+}
+
+.btn-primary:hover {
+  background: var(--signal-dim);
+  border-color: var(--signal-dim);
+  transform: translateY(-1px);
+}
+
+/* Ghost: transparent, white border */
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink-0);
+}
+
+.btn-ghost:hover {
+  border-color: var(--line-hover);
+  background: var(--signal-glow);
+}
+
+/* Block: full width */
+.btn-block {
+  background: rgba(255,255,255,0.04);
+  border-color: var(--line-strong);
+  color: var(--ink-0);
+  width: 100%;
+  justify-content: space-between;
+}
+
+.btn-block:hover {
+  border-color: var(--line-hover);
+  background: rgba(255,255,255,0.07);
+}
+
+.btn-block-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* ── Section base ── */
+.section {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ── Grid background ── */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 85%);
+  pointer-events: none;
+}
+
+/* ── Copy protection toast ── */
+.copy-warning {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-0);
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,0.7);
+  max-width: calc(100vw - 32px);
+  animation: copy-warning-in 0.2s ease both;
+}
+
+.copy-warning-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex-shrink: 0;
+}
+
+@keyframes copy-warning-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to   { opacity: 1; transform: translate(-50%, 0);   }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ── Responsive section padding ── */
+@media (max-width: 1024px) {
+  .section { padding: 72px 0; }
+}
+
+@media (max-width: 640px) {
+  .section { padding: 52px 0; }
+  .container { padding: 0 16px; }
+}
+
+@media (max-width: 380px) {
+  .container { padding: 0 14px; }
+}
+
+/* ── Skip to main content link (keyboard / screen reader) ── */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  padding: 10px 20px;
+  background: var(--ink-0);
+  color: #0A0A0A;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: var(--radius-s);
+  transition: top 0.15s ease;
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  top: 16px;
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* ── Page loader (Suspense fallback shimmer bar) ── */
+.page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 3px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.page-loader-bar {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--ink-0), transparent);
+  animation: loader-slide 1s ease-in-out infinite;
+}
+
+@keyframes loader-slide {
+  0%   { transform: translateX(-150%); }
+  100% { transform: translateX(400%); }
+}
+
+/* ── Focus ring — enhanced for dark bg ── */
+:focus-visible {
+  outline: 2px solid var(--ink-0);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Buttons and nav links get rounded focus ring */
+.btn:focus-visible,
+.nav-link:focus-visible,
+.nav-mobile-link:focus-visible,
+.nav-toggle:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--ink-0);
+  outline-offset: 4px;
+  border-radius: var(--radius-s);
+}
